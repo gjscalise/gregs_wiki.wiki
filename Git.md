@@ -7,7 +7,7 @@ Use your email
 <pre><code>$ cat ~/.gitconfig
 [user]
         name = joe.smith
-        email = joe.smith@usps.gov
+        email = joe.smith@att.net
 </code>
 </pre>
 
@@ -24,11 +24,11 @@ Add the "http" tag and update the path to where you created the cacert.crt file.
 $ vi ~/.gitconfig
 [user]
         name = joe.smith
-        email = joe.smith@usps.gov
+        email = joe.smith@att.net
 [credential]
         helper = manager-core
 
-[http "https://github.usps.gov"]
+[http "https://github.com"]
         ##################################
         # Self Signed Server Certificate #
         ##################################
