@@ -1,11 +1,11 @@
 <h3>DDL lock timeout</h3>
-Set lock wait time out from 0 to 15 minutes
+Set lock wait time out from 0 to 15 minutes.
 <br><code>alter session set ddl_lock_timeout = 15;</code>
 
-<h3>Enable parallel query and DML.</h3>  Also you can also use "force"
+<h3>Enable parallel query and DML.</h3>  
 <pre><code>alter session enable parallel query;
 alter session enable parallel dml;</code></pre>
-<br>or
+<br>Also you can also use "force"
 <pre><code>alter session force parallel ddl parallel 16;
 alter session force parallel query parallel 16;
 alter session force parallel dml parallel 16;</code></pre>
@@ -58,7 +58,7 @@ where
 </pre></code>
 
 <h3>Create indexes</h3>
-Check if they local by looking at the locality and after creation, make them degree=1 (i.e. noparallel)
+Check if they are local by looking at the locality and after creation, make them degree=1 (i.e. noparallel)
 <br><code>select * from dba_part_indexes where table_name = 'TABLE1'; -- locality all = local</code>
 <br><code>select * from user_indexes where table_name = 'TABLE1';</code>
 
