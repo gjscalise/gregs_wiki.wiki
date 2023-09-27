@@ -80,7 +80,7 @@ Shows the changes between the master branch and the develop branch ignoring extr
 <pre><code>git diff -w master develop </code></pre>
 
 <h3>Merging specific files to master</h3>
-<p>When I joined this project than using the master branch or feature branch there's a shared develop branch with 700+ file changes.  Check out the following article to move specific files from the "develop" branch to the master branch. 
+<p>One project I worked on had a mix of changes on the master branch and a shared develop branch with 700+ file changes, so it was hard to determine what changes should be merged in one shot.  Check out the following article to move specific files from the "develop" branch to the master branch if you need to work through a long list of changes one at a time rather than a large merge. 
 <a href="https://jasonrudolph.com/blog/2009/02/25/git-tip-how-to-merge-specific-files-from-another-branch/">See Merge Specific files</a>
 Should be on master checkout file or directory from "develop" branch
 <pre><code>git switch master
