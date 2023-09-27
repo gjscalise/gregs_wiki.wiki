@@ -108,11 +108,13 @@ Push the remote
 <code>git push -u origin develop</code>
 
 <h3>Dealing with Merge conflicts</h3>
-<a href="https://stackoverflow.com/questions/161813/how-do-i-resolve-merge-conflicts-in-a-git-repository">stackoverflow.com</a>
+<a href="https://stackoverflow.com/questions/161813/how-do-i-resolve-merge-conflicts-in-a-git-repository">stackoverflow.com</a><br>
+<pre><code>
 git config merge.tool vimdiff
 git config merge.conflictstyle diff3
 git config mergetool.prompt false
 git mergetool
+</code</pred>
 If you want to get changes from REMOTE
 
 :diffg RE
