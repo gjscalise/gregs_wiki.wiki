@@ -1,0 +1,88 @@
+<h3>DDL lock timeout</h3>
+Set lock wait time out from 0 to 15 minutes
+<br><code>alter session set ddl_lock_timeout = 15;</code>
+
+<h3>Enable parallel query and DML.</h3>  Also you can also use "force"
+<pre><code>alter session enable parallel query;
+alter session enable parallel dml;</code></pre>
+<br>or
+<pre><code>alter session force parallel ddl parallel 16;
+alter session force parallel query parallel 16;
+alter session force parallel dml parallel 16;</code></pre>
+
+
+<h3>Excel column compare.</h3>
+<pre><code>with cte_select as (
+select partition_name,high_value,
+row_number() over (order by  partition_name) as "rn"
+ from all_IND_PARTITIONS where index_name = 'MY_INDEX1'
+ --and rownum < 10
+)
+select partition_name,high_value --,"rn"+2
+,'=IF(G'||to_number("rn"+2)||'=I'||to_number("rn"+2)||',TRUE,FALSE)' as t1
+,'=IF(H'||to_number("rn"+2)||'=J'||to_number("rn"+2)||',TRUE,FALSE)' as t1
+from cte_select;
+</code></pre>
+
+<h3>Tablespace usage</h3>
+<pre><code>column "Tablespace" format a13
+column "Used MB"    format 99,999,999
+column "Free MB"    format 99,999,999
+column "Total MB"   format 99,999,999
+select
+   fs.tablespace_name                          "Tablespace",
+   (df.totalspace - fs.freespace)              "Used MB",
+   fs.freespace                                "Free MB",
+   df.totalspace                               "Total MB",
+   round(100 * (fs.freespace / df.totalspace)) "Pct. Free"
+from
+   (select
+      tablespace_name,
+      round(sum(bytes) / 1048576) TotalSpace
+   from
+      dba_data_files
+   group by
+      tablespace_name
+   ) df,
+   (select
+      tablespace_name,
+      round(sum(bytes) / 1048576) FreeSpace
+   from
+      dba_free_space
+   group by
+      tablespace_name
+   ) fs
+where
+   df.tablespace_name = fs.tablespace_name
+   and df.tablespace_name like 'MY_TABLESPACE%';
+</pre></code>
+
+<h3>Create indexes</h3>
+Check if they local by looking at the locality and after creation, make them degree=1 (i.e. noparallel)
+<br><code>select * from dba_part_indexes where table_name = 'TABLE1'; -- locality all = local</code>
+<br><code>select * from user_indexes where table_name = 'TABLE1';</code>
+
+<p>Snipit
+<pre><code>alter session force parallel ddl parallel 16;
+set timing on;
+ 
+prompt MY_INDEX1_IDX
+CREATE /*+ PARALLEL(16) */ INDEX "USER_ADM"."MY_TAB1_IDX" ON "USER_ADM"."TABLE1" (TRUNC("LOAD_DATE")) 
+ONLINE LOCAL TABLESPACE "MY_INDX_TS" ;
+alter index LD_PTARC_IDX noparallel;</code></pre>
+
+Verify noparallel was set.
+<br><code>select index_name,table_name,degree from all_indexes where table_name in ('TABLE1','TABLE2');</code>
+
+<h3>Gather stats on a table</h3>
+<pre><code>BEGIN
+  SYS.DBMS_STATS.GATHER_TABLE_STATS (
+      OwnName        => 'my_ADM'
+     ,TabName        => 'my_table'
+    ,Estimate_Percent  => dbms_stats.auto_sample_size
+    ,Method_Opt        => 'for all columns size auto'
+    ,Degree            => 16
+    ,Cascade           => True
+    ,No_Invalidate     => FALSE);
+END;
+/</code></pre>
