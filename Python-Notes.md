@@ -1,4 +1,4 @@
-<h3>Pip</h3>
+<h4>Pip</h4>
 
 <ul>
 <li>List installed packages
@@ -12,7 +12,7 @@
 
 </ul>
 
-<h3>Creating a file indicating the required packages
+<h4>Creating a file indicating the required packages</h4>
 <ul>
 <li>
 Create a file called <code><b>requirements.txt</b></code> add the packages and versions that you require.  == or <= or >= or blank for development.
