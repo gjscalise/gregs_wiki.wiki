@@ -114,7 +114,7 @@ git config merge.tool vimdiff
 git config merge.conflictstyle diff3
 git config mergetool.prompt false
 git mergetool
-</code</pred>
+</code></pre>
 If you want to get changes from REMOTE
 
 :diffg RE
@@ -130,3 +130,30 @@ If you want to get changes from LOCAL
 git commit -m "message"
 
 See git clean but be careful not to delete untracked files.
+
+<h3>Override the global git email and username</h3>
+<ul>
+<li>Change to the repo directory
+<br><code>cd ~/git/my_repo</code></pre>
+<br>Run config command
+<br>
+<br><pre><code>git config user.name "joe.smith"
+git config user.email "joe.smith.v"</code></pre>
+
+
+<h3>Set up ssh keys<h3>
+<ol>
+<li>Settup ssh keys... key-gen
+<li>Under setting in git add the public key
+<li>Might need to setup the ~/.ssh/config
+<br><pre><code>Host mygitalias
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_rsa.pub
+</code></pre>
+<li>You can test the ssh connection with??? or try to do a git clone
+<br><pre>ssh -v git@github.com
+<li>Update the remote
+<br><code>git remote set-url origin git@github.com/myclondpath/mygitrepo.git
+<li>Set the local or override git user.email and user.name if required (using multiple git accounts)
+</ul>
