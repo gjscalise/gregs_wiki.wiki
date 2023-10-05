@@ -141,7 +141,8 @@ See git clean but be careful not to delete untracked files.
 git config user.email "joe.smith.v"</code></pre>
 
 
-<h3>Set up ssh keys<h3>
+<h3>Set up ssh keys</h3>
+I'm not sure how this can or would work with 2 factor authentication?
 <ol>
 <li>Settup ssh keys... key-gen
 <li>Under setting in git add the public key
@@ -157,3 +158,7 @@ git config user.email "joe.smith.v"</code></pre>
 <br><code>git remote set-url origin git@github.com/myclondpath/mygitrepo.git
 <li>Set the local or override git user.email and user.name if required (using multiple git accounts)
 </ul>
+
+<h3>Multiple accounts with GIT CLI</h3>
+Login the approriate account
+<code>gh auth login</code>
