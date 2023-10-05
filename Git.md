@@ -177,9 +177,10 @@ Install GIT CLI if required.  From gitbash
 <br><code>git push origin --force --all</code>
 </ol>
 
-<h3>Search the history
+<h3>Search the history</h3>
 I'm not sure how well this will work for larger repos, but I pushed all the changes out to a text file.
 <code>git log --all --full-history > greg.txt</code>
 
 <h3>List of all the files that have been added even if they've been deleted</h3>
 <br><code>git log --pretty=format: --name-only --diff-filter=A | sort -u</code>
+
