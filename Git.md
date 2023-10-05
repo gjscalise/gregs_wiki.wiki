@@ -178,8 +178,13 @@ Install GIT CLI if required.  From gitbash
 </ol>
 
 <h3>Search the history</h3>
-I'm not sure how well this will work for larger repos, but I pushed all the changes out to a text file.  It's useful for searching for things like the author email address.
+<ul>
+<li>I'm not sure how well this will work for larger repos, but I pushed all the changes out to a text file.  It's useful for searching for things like the author email address.
 <code>git log --all --full-history > greg.txt</code>
+<br>
+<li>Another option to search for email/author, such at *potter*
+<br><code>git log --format="%an <%ae>" | grep potter</code>
+</ul>
 
 <h3>List of all the files that have been added even if they've been deleted</h3>
 <br><code>git log --pretty=format: --name-only --diff-filter=A | sort -u</code>
