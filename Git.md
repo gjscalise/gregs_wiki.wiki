@@ -165,3 +165,14 @@ Install GIT CLI if required.  From gitbash
 <br>
 <br>Login the approriate account by using this command
 <br><code>gh auth login</code>
+
+
+<h3>Remove files and history from git repo</h3>
+<ol>
+<li>Create a backout of your repo
+<li>Run the delete command.  
+<br>The -f is to force if you have some histories already saved (from doing multiple cleanups), so you might want to remove that.
+<br><code>git filter-branch -f --index-filter 'git rm -r --cached --ignore-unmatch run_wrapper/test/myfolder/my_folder_to_delete/' HEAD</code>
+<li>Push changes back out to repo
+<br><code>git push origin --force --all</code>
+</ol>
