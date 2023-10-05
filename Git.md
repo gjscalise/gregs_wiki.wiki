@@ -173,6 +173,13 @@ Install GIT CLI if required.  From gitbash
 <li>Run the delete command.  
 <br>The -f is to force if you have some histories already saved (from doing multiple cleanups), so you might want to remove that.
 <br><code>git filter-branch -f --index-filter 'git rm -r --cached --ignore-unmatch run_wrapper/test/myfolder/my_folder_to_delete/' HEAD</code>
-<li>Push changes back out to repo
+<li>Force Push the changes
 <br><code>git push origin --force --all</code>
 </ol>
+
+<h3>Search the history
+I'm not sure how well this will work for larger repos, but I pushed all the changes out to a text file.
+<code>git log --all --full-history > greg.txt</code>
+
+<h3>List of all the files that have been added even if they've been deleted</h3>
+<br><code>git log --pretty=format: --name-only --diff-filter=A | sort -u</code>
