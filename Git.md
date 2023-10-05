@@ -160,5 +160,8 @@ I'm not sure how this can or would work with 2 factor authentication?
 </ul>
 
 <h3>Multiple accounts with GIT CLI</h3>
-Login the approriate account
-<code>gh auth login</code>
+Install GIT CLI if required.  From gitbash
+<br><code>winget install --id GitHub.cli</code>
+<br>
+<br>Login the approriate account by using this command
+<br><code>gh auth login</code>
