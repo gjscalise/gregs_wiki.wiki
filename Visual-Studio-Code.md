@@ -1,0 +1,1 @@
+I installed the extension: Markdown Preview Github Styling, then when editing .md files you can view the Markdown Preview with <code>Shift + Ctrl + V</code>
