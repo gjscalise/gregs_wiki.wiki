@@ -14,6 +14,9 @@ Joe|0|Test1
 Jill|1|Test2
 Bob|2|test3</code></pre></li>
 
+<li>I'm not sure if this works everywhere to generate a csv, but this script the file with double-quotes
+<br><code>select /*csv*/ * from My_Oracle_Table;</code>
+
 </ul>
 
 <h4>Todo</h4>Add some database code to generate a csv using UTL_FILE as an example
