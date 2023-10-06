@@ -48,8 +48,11 @@ select '"'||my_varchar_num||'","=TEXT('||my_varchar_num||',""'||lpad('0',length(
 <br>This might also work with long numbers where Excel starts converting them to scientific notation.
 </li>
 
-<li>How to property escape in CSV/Excel
+<li>How to property escape in CSV/Excel? 
+<p>I'm not sure about this but when using a comma as the delimiter, you can escape a double quote with another double quote.  
 <br><ode>""</code>
+<br>So when generating a csv file with sql or a programming language it might be best to add a double quote to any double quotes.
+
 </li>
 
 </ul>
