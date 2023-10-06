@@ -68,12 +68,12 @@ select '"'||my_varchar_num||'","=TEXT('||my_varchar_num||',""'||lpad('0',length(
 
 <li>This is from the ask tom website, but this might be useful if you want to generate from a Linux client to create a csv with large data.   See my other Database tips for more on parallel.  Also your dba may or may not like the idea of using parallel...
 <a href="https://asktom.oracle.com/pls/apex/f?p=100:11:0::::P11_QUESTION_ID:9536328100346697722#:~:text=You%20can%20take%20advantage%20of%20the%20CSV%20sql,select%20%2F%2A%2B%20parallel%20%2A%2F%2A%20from%20t%3B%20spool%20off">asktom post about csv, spool, utl_file example, etc</a>
-set term off
+<pre><code>set term off
 set feed off
 set sqlformat csv
 spool out.csv
 select /*+ parallel */* from t;
-spool off
+spool off</code></pre>
 
 </ul>
 
