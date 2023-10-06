@@ -87,9 +87,12 @@ Verify noparallel was set.
 END;
 /</code></pre>
 
-<h3>One time job from a linux script scheeduled using Control-M
+<h3>DBMS_SCHEDULER one time job example</h3>
+<p>One project using Control-M to schedule jobs and they would timeout and fail if they ran longer than 15 minutes.  So I created this script to launch the job, so it would be run in the background using DBMS_SCHEDULER.  If Control-M tried to launch the job again and the previous job was still running it would fail to due to a job already existing, which was the desired result.  I'm not sure if there is a better way to handle this.  I'm not sure if using "END" for the here mark was a good idea, but it worked fine.
 
-echo exit | $ORACLE_HOME/bin/sqlplus -s /${DMSWALLET} <<END
+<pre><code>#!/bin/bash
+
+echo exit | $ORACLE_HOME/bin/sqlplus -s /${MYWALLET} <<END
 
 set serveroutput on size unlimited
 
@@ -106,7 +109,7 @@ BEGIN
    enabled            =>  TRUE,
    end_date           =>  null,
    auto_drop          =>  TRUE,
-   comments           =>  'Loads data 15 minutes though scheduled control-M job.');
+   comments           =>  'Loads data every 15 minutes though scheduled control-M job.');
 END;
 /
 
