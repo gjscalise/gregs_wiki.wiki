@@ -86,3 +86,28 @@ Verify noparallel was set.
     ,No_Invalidate     => FALSE);
 END;
 /</code></pre>
+
+<h3>One time job from a linux script scheeduled using Control-M
+
+echo exit | $ORACLE_HOME/bin/sqlplus -s /${DMSWALLET} <<END
+
+set serveroutput on size unlimited
+
+WHENEVER SQLERROR EXIT 1
+
+BEGIN
+
+  DBMS_SCHEDULER.CREATE_JOB (
+   job_name           =>  'MY_RUN_ONCE_JOB',
+   job_type           =>  'STORED_PROCEDURE',
+   job_action         =>  'My_SCHEMA.RUN_LOAD_P',
+   start_date         =>  sysdate + 45/(24*60*60),
+   repeat_interval    =>  null,
+   enabled            =>  TRUE,
+   end_date           =>  null,
+   auto_drop          =>  TRUE,
+   comments           =>  'Loads data 15 minutes though scheduled control-M job.');
+END;
+/
+
+END
