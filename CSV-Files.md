@@ -47,6 +47,11 @@ select '"'||my_varchar_num||'","=TEXT('||my_varchar_num||',""'||lpad('0',length(
 <br>
 <br>This might also work with long numbers where Excel starts converting them to scientific notation.
 </li>
+
+<li>How to property escape in CSV/Excel
+<br><ode>""</code>
+</li>
+
 </ul>
 
 
