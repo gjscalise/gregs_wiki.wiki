@@ -1,5 +1,16 @@
 <h4>CSV Tricks and Notes</h4>
 
+<!-- TODO: add cheatsheet -->
+<table>
+<caption><h3>Cheat Sheet</h3></caption>
+<tr><th>Command/Value</th><th>Comments</th></tr>
+<tr><td>1 million</td><td>You can only load a little over a million rows to excel</td></tr>
+<tr><td>""</td><td>How to escape double-quotes in a CSV</td></tr> 
+<!-- 
+<tr><td></td><td></td></tr> 
+-->
+</table>
+
 <ul>
 <li>When building a csv file use double quotes around each column, then if the data has commas it won't cause an issue when you open or load the csv into Excel.  For instance say your data has a name like "Jo,e" the double quotes will keep Excel happy.
 <pre><code>"name","id","comments"
@@ -55,8 +66,18 @@ select '"'||my_varchar_num||'","=TEXT('||my_varchar_num||',""'||lpad('0',length(
 
 </li>
 
+<li>This is from the ask tom website, but this might be useful if you want to generate from a Linux client to create a csv with large data.   See my other Database tips for more on parallel.  Also your dba may or may not like the idea of using parallel...
+set term off
+set feed off
+set sqlformat csv
+spool out.csv
+select /*+ parallel */* from t;
+spool off
+
 </ul>
 
 
-
-<h4>Todo</h4>Add some database code to generate a csv using UTL_FILE as an example
+<h4>Todo</h4>
+<ul>
+<li>Add some database code to generate a csv using UTL_FILE as an example
+<li>Look into how you do a cheatsheet with md.  I think there is a shortcut, maybe edit in visutal studio code rather than on github
