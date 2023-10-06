@@ -37,7 +37,7 @@ union
 select '"'||my_varchar_num||'","=TEXT('||my_varchar_num||',""'||lpad('0',length(my_varchar_num),'0')||'"")"' from cte_select;
 </code></pre>
 
-<br>So you end up with a csv something like
+<br>You end up with a csv something like...
 <pre><code>"my_varchar_num","string value"
 "0033223344","=TEXT(0033223344,""0000000000"")"
 "0022223344","=TEXT(0022223344,""0000000000"")"
