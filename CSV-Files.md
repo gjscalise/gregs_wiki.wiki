@@ -90,7 +90,7 @@ Bob|2|test3</pre>
 </li>
 
 <h3>Easy Oracle CSV file using a hint</h3>
-<li>I'm not sure if this works everywhere and every case, but a shortcut to generate a csv in oracle with the <code>/*csv*/ hint.  This will create the columns in double quotes.
+<li>I'm not sure if this works everywhere and every case, but a shortcut to generate a csv in oracle with the <code>/*csv*/</code> hint.  This will create the columns in double quotes.
 <br><code>select /*csv*/ * from My_Oracle_Table;</code>
 </li>
 
