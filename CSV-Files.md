@@ -11,12 +11,30 @@
 -->
 </table>
 
-<ul>
+<h3>Tip #1 - Use double quotes. </h3>
 <li>When building a csv file use double quotes around each column, then if the data has commas it won't cause an issue when you open or load the csv into Excel.  For instance say your data has a name like "Jo,e" the double quotes will keep Excel happy.
 <pre><code>"name","id","comments"
 "Jo,e","0","Test1"
 "Jill","1","Test2"
 "Bob","2","test3"</code></pre></li>
+
+<h3>Tip #2 - How to create a CSV without Excel converting your numbers to scientific notation or losing the leading zeros.
+<li>Use the Excel function... CONCATENATE to stop Excel from losing leading zero or changing the number to scientific notation i.e. 9.87654321098765E+28 in you csv file.
+<code><pre>
+with cte_select as (
+select '0011223344' as my_varchar_num from dual
+union
+select '0022223344' as my_varchar_num from dual
+union 
+select '0033223344' as my_varchar_num from dual
+union
+select '98765432109876543210987654321' as my_varchar_num from dual
+)
+select 0, '"my_varchar_num","string value"' from dual
+union
+select rownum, '"'||my_varchar_num||'","=CONCATENATE(""'||my_varchar_num||'"")"' from cte_select 
+order by 1
+;</pre></code>
 
 <li>This might be a bit dumb, but I get annoyed how Excel messes up numbers.  I think you could build this with a query fairly easily.
 For instance...
@@ -45,8 +63,7 @@ select '0033223344' as my_varchar_num from dual
 )
 select '"my_varchar_num","string value"' from dual
 union
-select '"'||my_varchar_num||'","=TEXT('||my_varchar_num||',""'||lpad('0',length(my_varchar_num),'0')||'"")"' from cte_select;
-</code></pre>
+select '"'||my_varchar_num||'","=TEXT('||my_varchar_num||',""'||lpad('0',length(my_varchar_num),'0')||'"")"' from cte_select;</code></pre>
 
 <br>You end up with a csv something like...
 <pre><code>"my_varchar_num","string value"
