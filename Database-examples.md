@@ -90,7 +90,7 @@ END;
 <h3>DBMS_SCHEDULER one time job example</h3>
 <p>One project using Control-M to schedule jobs and they would timeout and fail if they ran longer than 15 minutes.  So I created this script to launch the job, so it would be run in the background using DBMS_SCHEDULER.  If Control-M tried to launch the job again and the previous job was still running it would fail to due to a job already existing, which was the desired result.  I'm not sure if there is a better way to handle this.  I'm not sure if using "END" for the here mark was a good idea, but it worked fine.
 
-<pre><code>#!/bin/bash
+<pre>#!/bin/bash
 
 echo exit | $ORACLE_HOME/bin/sqlplus -s /${MYWALLET} <<END
 
@@ -113,4 +113,12 @@ BEGIN
 END;
 /
 
-END
+END</pre>
+
+<h3>sqlplus prompt</h3>
+<p>To set the sqlplus prompt to something like mylogin@mydev1> rather than sql&gt;
+
+<p>Add this line to <b>global.sql</b> located where you installed the oracle client. Something like <code>C:\app\client\product\19.0.0\client_1\sqlplus\admin</code>
+<br><code>set sqlprompt "_user'@'_connect_identifier'> '"</code>
+
+<p>I've always set this for all users, but you could look into adding a login.sql if each users wants there own customizations.
