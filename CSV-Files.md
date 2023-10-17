@@ -1,4 +1,4 @@
-<h4>CSV Tricks and Notes</h4>
+<p>CSV Tricks and Notes
 
 <!-- TODO: add cheatsheet -->
 <table>
