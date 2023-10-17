@@ -4,7 +4,7 @@
 <table>
 <caption><h3>Cheat Sheet</h3></caption>
 <tr><th>Command/Value</th><th>Comments</th></tr>
-<tr><td>1 million</td><td>You can only load a little over a million rows to excel</td></tr>
+<tr><td>1 million</td><td>You can only load a little over a million rows to Excel</td></tr>
 <tr><td>""</td><td>How to escape double-quotes in a CSV</td></tr> 
 <!-- 
 <tr><td></td><td></td></tr> 
@@ -21,7 +21,9 @@ then if the data has commas it won't cause an issue when you open or load the cs
 "Tom","3","my column text with ""quotes"" example"</pre>
 </li>
 
-<h3>Tip #2 - How to create a CSV without Excel converting your numbers to scientific notation or losing the leading zeros.</h3>
+<h3>Tip #2 - Dealing with Numbers</h3>
+<p>How to create a CSV without Excel converting your numbers to scientific notation or losing the leading zeros.
+
 <li>This might be a bit dumb, but I like to provide CSV files to users without them having to do much.  In order to stop Excel from messing with my numbers I use sql
 or a programming language output Excel functions when creating csv files to save the database number format. (See examples below) 
 
@@ -79,7 +81,8 @@ select '"'||my_varchar_num||'","=TEXT('||my_varchar_num||',""'||lpad('0',length(
 </li>
 
 
-<h3>Creating a CSV with an alternate seperator</h3>
+<h3>Alternate Seperator</h3>
+<p>Creating a CSV with an alternate seperator
 
 <li>If you want to use an alternate separator in a csv file other than a comma you can add a "sep" option at the top to tell programs like Excel how to open the data. For instance if you wanted to use a | you can add “sep=|” to the top of the csv file and Excel will open when you double-click it.
 <pre>sep=|
@@ -89,7 +92,9 @@ Jill|1|Test2
 Bob|2|test3</pre>
 </li>
 
-<h3>Easy Oracle CSV file using a hint</h3>
+<h3>Oracle hint</h3>
+<p>Easy Oracle CSV file using a hint
+
 <li>I'm not sure if this works everywhere and every case, but a shortcut to generate a csv in oracle with the <code>/*csv*/</code> hint.  This will create the columns in double quotes.
 <br><code>select /*csv*/ * from My_Oracle_Table;</code>
 </li>
@@ -99,7 +104,7 @@ Bob|2|test3</pre>
 <br><code>""</code>
 </li>
 
-<h3>Sppoling a csv file from Oracle cli sqlplus</h3>
+<h3>Spooling a csv file from Oracle cli sqlplus</h3>
 <li>This is from the ask tom website, but this might be useful if you want to generate from a Linux client to create a csv with large data.   See my other Database tips for more on parallel.  Also your dba may or may not like the idea of using parallel...
 <a href="https://asktom.oracle.com/pls/apex/f?p=100:11:0::::P11_QUESTION_ID:9536328100346697722#:~:text=You%20can%20take%20advantage%20of%20the%20CSV%20sql,select%20%2F%2A%2B%20parallel%20%2A%2F%2A%20from%20t%3B%20spool%20off">asktom post about csv, spool, utl_file example, etc</a>
 <pre>set term off
