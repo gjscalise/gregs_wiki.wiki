@@ -1,4 +1,4 @@
-<p>CSV Tricks and Notes
+<p>This page is used to describe a few CSV tricks and notes to use when creating CSV files from SQL or a programming language.
 
 <!-- TODO: add cheatsheet -->
 <table>
