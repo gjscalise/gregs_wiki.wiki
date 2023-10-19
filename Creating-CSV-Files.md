@@ -28,7 +28,7 @@ then if the data has commas it won't cause an issue when you open or load the cs
 or a programming language output Excel functions when creating csv files to save the database number format. (See examples below) 
 
 <p>Testing the Excel function <code><b>CONCATENATE</b></code> seemed to work the best for me in the senerioes I tested...  But an alternate that only worked
-on the leading zero's was the Excel <code><b>TEXT</b></code> function.  See examples below.
+on the leading zeroes was the Excel <code><b>TEXT</b></code> function.  See examples below.
 
 <P>A <b><code>CONCATENATE</b></code> example... to stop Excel from losing leading zero or changing the number to scientific notation i.e. 9.87654321098765E+28 in you csv file.
 ```sql
@@ -107,14 +107,16 @@ Bob|2|test3</pre>
 </li>
 
 <h3>Spooling a csv file from Oracle cli sqlplus</h3>
-<li>This is from the ask tom website, but this might be useful if you want to generate from a Linux client to create a csv with large data.   See my other Database tips for more on parallel.  Also your dba may or may not like the idea of using parallel...
+<li>This is from the Ask Tom website, but this might be useful if you want to generate from a Linux client to create a csv with large data.   See my other Database tips for more on parallel.  Also your dba may or may not like the idea of using parallel...
 <a href="https://asktom.oracle.com/pls/apex/f?p=100:11:0::::P11_QUESTION_ID:9536328100346697722#:~:text=You%20can%20take%20advantage%20of%20the%20CSV%20sql,select%20%2F%2A%2B%20parallel%20%2A%2F%2A%20from%20t%3B%20spool%20off">asktom post about csv, spool, utl_file example, etc</a>
-<pre>set term off
+```sql
+set term off
 set feed off
 set sqlformat csv
 spool out.csv
 select /*+ parallel */* from t;
-spool off</pre>
+spool off
+```
 </li>
 
 
