@@ -31,7 +31,8 @@ or a programming language output Excel functions when creating csv files to save
 on the leading zero's was the Excel <code><b>TEXT</b></code> function.  See examples below.
 
 <P>A <b><code>CONCATENATE</b></code> example... to stop Excel from losing leading zero or changing the number to scientific notation i.e. 9.87654321098765E+28 in you csv file.
-<pre>with cte_select as (
+```sql
+with cte_select as (
 select '0011223344' as my_varchar_num from dual
 union
 select '0022223344' as my_varchar_num from dual
@@ -44,7 +45,8 @@ select 0 as sort_key, '"my_varchar_num","string value"' from dual
 union
 select rownum, '"'||my_varchar_num||'","=CONCATENATE(""'||my_varchar_num||'"")"' from cte_select 
 order by 1
-;</pre>
+;
+```
 
 <p>So the output might look somehting like this. (Ignoring the sort key)
 <pre>
