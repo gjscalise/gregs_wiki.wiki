@@ -3,7 +3,7 @@
 
 <p>I'm always resizing my windows, so decided to change the default number of columns and rows to something larger.
 
-<p>In Putty under <br><code>Window-> (Columns, Rows)</code></b>
+<p>In Putty under <br><code>Window-> (Columns, Rows)</code></b> I set my to (120, 45)
 
 <h3>Font</h3>
 <p>Try <b>Lucida Console</b> or <b>Lucida Console Typewriter</b> Size 11.  On the same page set <b>Gap between text and window edge:</b> to 3
