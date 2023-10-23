@@ -166,6 +166,16 @@ Install GIT CLI if required.  From gitbash
 <br>Login the approriate account by using this command
 <br><code>gh auth login</code>
 
+<p>Verify the repo url has the correct account under https://account@git_clone_url.git.
+<pre>git remote -v
+origin  https://gjscalise@github.com/gjscalise/gregs_wiki.wiki.git (fetch)
+origin  https://gjscalise@github.com/gjscalise/gregs_wiki.wiki.git (push)</pre>
+
+<p>Use add or set-url to add or modify the remote if needed.
+git remote set-url origin https://gjscalise@github.com/gjscalise/gregs_wiki.wiki.git
+
+<p>To push changes.  Logout/Login the correct account in the browser, then it should prmopt you on the account to use.
+
 
 <h3>Remove files and history from git repo</h3>
 <ol>
