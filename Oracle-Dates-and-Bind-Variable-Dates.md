@@ -65,7 +65,10 @@ SELECT
 FROM dual;
 ```
 
-<p>In a query ***sydate*** in the query can be used.  This is common if you want today or x - or + days from a date
+<h3>Sysdate/Now</h3>
+
+<p>If you want today or some number of days before or after today it's easiest to use the pseudocolumn <b>sysdate</b> in a query rather than a variable.  This is common if you want today or x - or + days from a date... Or some developers might know it as "now".
+
 ```sql
 SELECT
      trunc(sysdate) AS Date_ID,
@@ -118,7 +121,7 @@ FROM dual;
 ```
 
 > [!NOTE]
-> [You can set the <b>&amp;</b> values then use the Oracle SQL Developer with the both the "Run Statement" and the "Run Script" buttons or when executing an SQL file through SQLplus]
+> You can set the <b>&amp;</b> values then use the Oracle SQL Developer with the both the "Run Statement" and the "Run Script" buttons or when executing an SQL file through SQLplus
 
 <h3>Providing Date Strings</h3>
 <p>Example if you use a string date when updating or querying you can use <b>date</b> keyword.
