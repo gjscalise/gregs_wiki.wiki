@@ -8,6 +8,9 @@
 <h3>Font</h3>
 <p>Try <b>Lucida Console</b> or <b>Lucida Console Typewriter</b> Size 11.  On the same page set <b>Gap between text and window edge:</b> to 3
 
+<h3>Keeping sessions alive</h3>
+<p>Some of the worksites kill inactive sessions pretty quickly which can be annoying if you have multiple sessions open troubleshooting an issue, etc.  In <b>PuTTy</b> under <b>Connection</b> You can set the keepalives to 60 and check the "Enable TCP keepalives" to keep your session active.  
+
 <h2>Bash User Setup</h2>
 
 <h3>Example Bash profile</h3>
