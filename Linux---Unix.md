@@ -24,6 +24,8 @@ EDITOR=vim
 set -o vi
 ```
 
+<h2>Bash Setup</h2>
+
 <h3>Example Bash bashrc</h3>
 
 ```bash
