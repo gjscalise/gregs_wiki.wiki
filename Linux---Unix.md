@@ -8,7 +8,9 @@
 <h3>Font</h3>
 <p>Try <b>Lucida Console</b> or <b>Lucida Console Typewriter</b> Size 11.  On the same page set <b>Gap between text and window edge:</b> to 3
 
-<h3>Example Bash profile<</h3>
+<h2>Bash User Setup</h2>
+
+<h3>Example Bash profile</h3>
 
 ```bash
 # ~/.bash_profile
