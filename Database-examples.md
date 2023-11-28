@@ -122,3 +122,26 @@ END</pre>
 <br><code>set sqlprompt "_user'@'_connect_identifier'> '"</code>
 
 <p>I've always set this for all users, but you could look into adding a login.sql if each users wants there own customizations.
+
+
+<h3>Oracle explain plan</h3>
+
+```sql
+explain plan for 
+select 1 from dual;
+
+select * from table(dbms_xplan.display);
+```
+
+<h3>Oracle run sql and get stats example</h3>
+<p>Connect to sqlplus
+
+```sql
+sqlplus user/pass@mydb
+set linesize 200
+set pagesize 1000
+set autotrace traceonly
+spool myfile.txt
+@myfile_with_sql.sql
+```
+
