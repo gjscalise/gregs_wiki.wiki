@@ -194,5 +194,5 @@ SELECT DBMS_METADATA.GET_DDL('TABLESPACE','MYTS_DATA') FROM DUAL;
 <p>Increase space
 
 ```sql
-ALTER tablespace EMPWR_DATA autoextend on maxsize 10000G;
+ALTER tablespace MYTS_DATA autoextend on maxsize 10000G;
 ```
