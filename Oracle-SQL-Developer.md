@@ -17,3 +17,6 @@
 <h3>Editor Font</h3>
 <b>Tool-> Preferences -> Code Editor -> Fonts -> (Monospaced, 12pt)</b>
 
+<h3>Backup DB Connections</h3>
+Right-click "Oracle Connections" -> Export 
+
