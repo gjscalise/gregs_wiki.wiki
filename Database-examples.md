@@ -191,7 +191,7 @@ set long 999999
 SELECT DBMS_METADATA.GET_DDL('TABLESPACE','MYTS_DATA') FROM DUAL;
 ```
 
-<p>Increase space
+<p>Increase space. See oracle docs, G=GB, T=TB, etc.
 
 ```sql
 ALTER tablespace MYTS_DATA autoextend on maxsize 10000G;
