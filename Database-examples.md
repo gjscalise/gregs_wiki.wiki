@@ -3,16 +3,25 @@ Set lock wait time out from 0 to 15 minutes.
 <br><code>alter session set ddl_lock_timeout = 15;</code>
 
 <h3>Enable parallel query and DML.</h3>  
-<pre><code>alter session enable parallel query;
-alter session enable parallel dml;</code></pre>
+
+```sql
+alter session enable parallel query;
+alter session enable parallel dml;
+```
+
 <br>Also you can also use "force"
-<pre><code>alter session force parallel ddl parallel 16;
+
+```sql
+alter session force parallel ddl parallel 16;
 alter session force parallel query parallel 16;
-alter session force parallel dml parallel 16;</code></pre>
+alter session force parallel dml parallel 16;
+```
 
 
 <h3>Excel column compare.</h3>
-<pre><code>with cte_select as (
+
+```sql
+with cte_select as (
 select partition_name,high_value,
 row_number() over (order by  partition_name) as "rn"
  from all_IND_PARTITIONS where index_name = 'MY_INDEX1'
@@ -22,10 +31,12 @@ select partition_name,high_value --,"rn"+2
 ,'=IF(G'||to_number("rn"+2)||'=I'||to_number("rn"+2)||',TRUE,FALSE)' as t1
 ,'=IF(H'||to_number("rn"+2)||'=J'||to_number("rn"+2)||',TRUE,FALSE)' as t1
 from cte_select;
-</code></pre>
+```
 
 <h3>Tablespace usage</h3>
-<pre><code>column "Tablespace" format a13
+
+```sql
+column "Tablespace" format a13
 column "Used MB"    format 99,999,999
 column "Free MB"    format 99,999,999
 column "Total MB"   format 99,999,999
@@ -55,7 +66,7 @@ from
 where
    df.tablespace_name = fs.tablespace_name
    and df.tablespace_name like 'MY_TABLESPACE%';
-</pre></code>
+```
 
 <h3>Create indexes</h3>
 Check if they are local by looking at the locality and after creation, make them degree=1 (i.e. noparallel)
@@ -63,34 +74,41 @@ Check if they are local by looking at the locality and after creation, make them
 <br><code>select * from user_indexes where table_name = 'TABLE1';</code>
 
 <p>Snipit
-<pre><code>alter session force parallel ddl parallel 16;
+
+```sql
+alter session force parallel ddl parallel 16;
 set timing on;
  
 prompt MY_INDEX1_IDX
 CREATE /*+ PARALLEL(16) */ INDEX "USER_ADM"."MY_TAB1_IDX" ON "USER_ADM"."TABLE1" (TRUNC("LOAD_DATE")) 
 ONLINE LOCAL TABLESPACE "MY_INDX_TS" ;
-alter index LD_PTARC_IDX noparallel;</code></pre>
+alter index LD_PTARC_IDX noparallel;
+```
 
 Verify noparallel was set.
 <br><code>select index_name,table_name,degree from all_indexes where table_name in ('TABLE1','TABLE2');</code>
 
 <h3>Gather stats on a table</h3>
-<pre><code>BEGIN
+
+```sql
+BEGIN
   SYS.DBMS_STATS.GATHER_TABLE_STATS (
-      OwnName        => 'my_ADM'
-     ,TabName        => 'my_table'
+     OwnName        => 'my_ADM'
+    ,TabName        => 'my_table'
     ,Estimate_Percent  => dbms_stats.auto_sample_size
     ,Method_Opt        => 'for all columns size auto'
     ,Degree            => 16
     ,Cascade           => True
     ,No_Invalidate     => FALSE);
 END;
-/</code></pre>
+/
+```
 
 <h3>DBMS_SCHEDULER one time job example</h3>
 <p>One project using Control-M to schedule jobs and they would timeout and fail if they ran longer than 15 minutes.  So I created this script to launch the job, so it would be run in the background using DBMS_SCHEDULER.  If Control-M tried to launch the job again and the previous job was still running it would fail to due to a job already existing, which was the desired result.  I'm not sure if there is a better way to handle this.  I'm not sure if using "END" for the here mark was a good idea, but it worked fine.
 
-<pre>#!/bin/bash
+```bash
+#!/bin/bash
 
 echo exit | $ORACLE_HOME/bin/sqlplus -s /${MYWALLET} <<END
 
@@ -113,7 +131,8 @@ BEGIN
 END;
 /
 
-END</pre>
+END
+```
 
 <h3>sqlplus prompt</h3>
 <p>To set the sqlplus prompt to something like mylogin@mydev1> rather than sql&gt;
@@ -145,3 +164,35 @@ spool myfile.txt
 @myfile_with_sql.sql
 ```
 
+<h3>AWS Tablespace resize</h3>
+<p>See <a href="https://repost.aws/knowledge-center/rds-oracle-resize-tablespace">rds-oracle-resize-tablespace</a>
+
+<p>Tablespace usage and max size
+
+```sql
+select tablespace_name
+    ,round(bytes/1024/1024/1024,2) as file_size_in_GB
+    ,round(maxbytes/1024/1024/1024,2) as MAX_SIZE_GB
+    ,round((maxbytes - bytes)/1024/1024/1024,2) as Available_GB
+from dba_data_files ;
+```
+
+<p>See AWS docs, but aws is typically set to bigfile and auto extend, but you can check a tablespace with...
+
+```sql
+SELECT TABLESPACE_NAME, CONTENTS, BIGFILE FROM DBA_TABLESPACES;
+```
+
+and
+
+```sql
+SET LINESIZE 400
+set long 999999
+SELECT DBMS_METADATA.GET_DDL('TABLESPACE','MYTS_DATA') FROM DUAL;
+```
+
+<p>Increase space
+
+```sql
+ALTER tablespace EMPWR_DATA autoextend on maxsize 10000G;
+```
