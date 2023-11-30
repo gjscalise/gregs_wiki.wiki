@@ -196,3 +196,13 @@ SELECT DBMS_METADATA.GET_DDL('TABLESPACE','MYTS_DATA') FROM DUAL;
 ```sql
 ALTER tablespace MYTS_DATA autoextend on maxsize 10000G;
 ```
+
+<h3>Commands</h3>
+To see error for Oracle subprograms, Packages, Procedures, Triggers, etc
+
+```sql
+show errors {object_type} {object_name}
+show errors package my_package;
+```
+
+
