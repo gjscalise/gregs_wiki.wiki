@@ -231,5 +231,10 @@ show errors {object_type} {object_name}
 show errors package my_package;
 ```
 
+<h3>PL/SQL - Package and Procedure Names</h3>
 
+```sql
+        v_pkg_name      VARCHAR2(30) := utl_call_stack.subprogram (1)(1);
+        v_object_name   VARCHAR2(30) := utl_call_stack.subprogram (1)(2);
+```
 
