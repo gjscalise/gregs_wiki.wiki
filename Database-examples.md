@@ -197,6 +197,32 @@ SELECT DBMS_METADATA.GET_DDL('TABLESPACE','MYTS_DATA') FROM DUAL;
 ALTER tablespace MYTS_DATA autoextend on maxsize 10000G;
 ```
 
+<h3>AWS Oracle RDS sys grants</h3>
+
+```sql
+begin
+    rdsadmin.rdsadmin_util.grant_sys_object(
+        p_obj_name     => 'DBMS_SYSTEM',
+        p_grantee      => 'MYUSER',
+        p_privilege    => 'EXECUTE',
+        p_grant_option => true);
+end;
+/
+```
+
+<h3>Alert log 12c?</h3>
+
+```sql
+select * from alertlog;
+```
+
+<h3>Write to Alert log</h3>
+
+```sql
+sys.DBMS_System.ksdwrt(2, l_msg);
+```
+
+
 <h3>Commands</h3>
 To see error for Oracle subprograms, Packages, Procedures, Triggers, etc
 
@@ -204,5 +230,6 @@ To see error for Oracle subprograms, Packages, Procedures, Triggers, etc
 show errors {object_type} {object_name}
 show errors package my_package;
 ```
+
 
 
