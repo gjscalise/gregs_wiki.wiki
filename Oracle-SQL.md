@@ -8,31 +8,30 @@
 <p>See (c_db_tz) which will be set to something like 'US\Central' 
 
 ```sql
-        with cte_audit_trail as (
-            select
-                OS_USERNAME
-                ,regexp_replace(USERHOST, '\d{1,3}(\.|-)\d{1,3}(-|\.)(\d{1,3}(-|\.)\d{1,3})', '###-###-\3') as "MASKED_USERHOST"
-                ,DBUSERNAME
-                ,CURRENT_USER
-                ,regexp_replace(CLIENT_PROGRAM_NAME, '\d{1,3}(\.|-)\d{1,3}(-|\.)(\d{1,3}(-|\.)\d{1,3})', '###-###-\3') as "MASKED_CLIENT_PROGRAM_NAME"
-                ,to_char(from_tz(EVENT_TIMESTAMP_UTC, 'UTC' ) AT TIME ZONE (c_db_tz), 'YYYY-MM-DD HH24:MI') as "EVENT_TS"
-            from
-                unified_audit_trail 
-            where
-                unified_audit_policies = 'ORA_LOGON_FAILURES' 
-                and dbusername = c_dbusername
-                and return_code=1017
-                and event_timestamp > sysdate - 1
-            ), grp_by_min as (
-            select * from cte_audit_trail 
-            group by OS_USERNAME, "MASKED_USERHOST", DBUSERNAME, CURRENT_USER, "MASKED_CLIENT_PROGRAM_NAME", "EVENT_TS"
-            --order by DBUSERNAME, "EVENT_TS"
-            ), rnk as (
-            select
-            t.*
+with cte_audit_trail as (
+    select
+         OS_USERNAME
+        ,regexp_replace(USERHOST, '\d{1,3}(\.|-)\d{1,3}(-|\.)(\d{1,3}(-|\.)\d{1,3})', '###-###-\3') as "MASKED_USERHOST"
+        ,DBUSERNAME
+        ,CURRENT_USER
+        ,regexp_replace(CLIENT_PROGRAM_NAME, '\d{1,3}(\.|-)\d{1,3}(-|\.)(\d{1,3}(-|\.)\d{1,3})', '###-###-\3') as "MASKED_CLIENT_PROGRAM_NAME"
+        ,to_char(from_tz(EVENT_TIMESTAMP_UTC, 'UTC' ) AT TIME ZONE (c_db_tz), 'YYYY-MM-DD HH24:MI') as "EVENT_TS"
+    from
+        unified_audit_trail 
+    where
+        unified_audit_policies = 'ORA_LOGON_FAILURES' 
+        and dbusername = c_dbusername
+        and return_code=1017
+        and event_timestamp > sysdate - 1
+    ), grp_by_min as (
+        select * from cte_audit_trail 
+        group by OS_USERNAME, "MASKED_USERHOST", DBUSERNAME, CURRENT_USER, "MASKED_CLIENT_PROGRAM_NAME", "EVENT_TS"
+    ), rnk as (
+        select
+             t.*
             ,row_number() over (partition by dbusername order by "EVENT_TS" desc) rn
             from grp_by_min t
-            )
-            select * from rnk where rn <= c_display_limit
-            ;
+    )
+    select * from rnk where rn <= c_display_limit
+;
 ```
