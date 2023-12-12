@@ -1,7 +1,7 @@
 <h2>Git Bash Configuration</h2>
-Use your ACEID <code>$ git config --global user.name "joe.smith"</code>
+Use your git username <code>$ git config --global user.name "joe.smith"</code>
 
-Use your email
+The email account you setup for git.
 `$ git config --global user.email "joe.smith@att.net"`
 
 <pre><code>$ cat ~/.gitconfig
