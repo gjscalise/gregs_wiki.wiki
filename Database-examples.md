@@ -238,3 +238,21 @@ show errors package my_package;
         v_object_name   VARCHAR2(30) := utl_call_stack.subprogram (1)(2);
 ```
 
+<h3>Get the the call stack</h3>
+
+```sql
+begin
+  FOR i IN 1 .. UTL_CALL_STACK.dynamic_depth LOOP
+    DBMS_OUTPUT.put_line(
+      RPAD(i, 10) ||
+      RPAD(UTL_CALL_STACK.lexical_depth(i), 10) ||
+      RPAD(TO_CHAR(UTL_CALL_STACK.unit_line(i),'99'), 10) ||
+      RPAD(NVL(UTL_CALL_STACK.owner(i),' '), 10) ||
+      RPAD(NVL(UTL_CALL_STACK.current_edition(i),' '), 10) ||
+      UTL_CALL_STACK.concatenate_subprogram(UTL_CALL_STACK.subprogram(i))
+    );
+  END LOOP;
+end;
+/
+end;
+```
