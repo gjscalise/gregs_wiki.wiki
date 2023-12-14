@@ -254,5 +254,24 @@ begin
   END LOOP;
 end;
 /
+```
+
+<h3>Search the call stack</h3>
+
+```sql
+function called_by_prc_x return boolean as
+    l_call_stack VARCHAR2(32767);
+begin
+    l_call_stack := DBMS_UTILITY.FORMAT_CALL_STACK;
+    
+    if instr(l_call_stack, 'PRC_X') > 0 then
+        return true;
+    end if;
+    -- else
+    return false;
+EXCEPTION
+    WHEN OTHERS THEN
+        return false;
 end;
+/
 ```
